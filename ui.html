@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), clipboard-write=(), display-capture=()">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: #171717;
+      color: #fafafa;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    /* TYPOGRAPHY */
+    h2 {
+      font-size: 20px;
+      font-weight: 400;
+      color: #fafafa;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 500;
+      color: #fafafa;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 14px;
+      font-weight: 400;
+      color: #b4b4b4;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    small {
+      font-size: 12px;
+      font-weight: 400;
+      color: #898989;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .btn.primary {
+      background: #3ecf8e;
+      color: #171717;
+      border: 1px solid #3ecf8e;
+    }
+
+    .btn.primary:hover {
+      background: #2ab87a;
+      border-color: #2ab87a;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: #fafafa;
+      border: 1px solid #2e2e2e;
+    }
+
+    .btn.secondary:hover {
+      background: #0f0f0f;
+      border-color: #363636;
+    }
+
+    /* CARDS & CONTAINERS */
+    .card {
+      background: #0f0f0f;
+      border: 1px solid #2e2e2e;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card.info {
+      background: #1a1a1a;
+      border-color: #363636;
+    }
+
+    /* LIBRARY LIST */
+    .library-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: #0f0f0f;
+      border: 1px solid #2e2e2e;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      transition: border-color 0.2s ease;
+    }
+
+    .library-item:hover {
+      border-color: #363636;
+    }
+
+    .library-item input {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: #3ecf8e;
+    }
+
+    .library-item label {
+      flex: 1;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    /* METRICS */
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .metric-card {
+      background: #0f0f0f;
+      border: 1px solid #2e2e2e;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: #898989;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .metric-value {
+      font-size: 32px;
+      font-weight: 500;
+      color: #fafafa;
+      line-height: 1.2;
+    }
+
+    .metric-value.success {
+      color: #3ecf8e;
+    }
+
+    .metric-value.warning {
+      color: #ffa500;
+    }
+
+    .metric-value.danger {
+      color: #ff6b6b;
+    }
+
+    /* SAVINGS */
+    .savings {
+      background: #0f0f0f;
+      border: 1px solid #3ecf8e;
+      border-left: 3px solid #3ecf8e;
+      padding: 16px;
+      border-radius: 6px;
+      margin: 16px 0;
+    }
+
+    .savings strong {
+      color: #3ecf8e;
+      font-weight: 500;
+    }
+
+    .savings-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 14px;
+    }
+
+    /* BREAKDOWN */
+    .breakdown {
+      background: #0f0f0f;
+      border: 1px solid #2e2e2e;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+
+    .breakdown-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      font-size: 14px;
+      border-bottom: 1px solid #2e2e2e;
+    }
+
+    .breakdown-item:last-child {
+      border-bottom: none;
+    }
+
+    .breakdown-item span:first-child {
+      color: #b4b4b4;
+    }
+
+    .breakdown-item strong {
+      color: #fafafa;
+      font-weight: 500;
+    }
+
+    /* MODALS */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal {
+      background: #0f0f0f;
+      border: 1px solid #2e2e2e;
+      border-radius: 12px 12px 0 0;
+      padding: 24px;
+      width: 100%;
+      max-width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal h3 {
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    .modal p {
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .modal input,
+    .modal textarea {
+      width: 100%;
+      padding: 12px;
+      background: #171717;
+      border: 1px solid #2e2e2e;
+      border-radius: 6px;
+      color: #fafafa;
+      font-family: inherit;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .modal input::placeholder,
+    .modal textarea::placeholder {
+      color: #898989;
+    }
+
+    .modal input:focus,
+    .modal textarea:focus {
+      outline: none;
+      border-color: #3ecf8e;
+      background: #1a1a1a;
+    }
+
+    .modal textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .modal-buttons button {
+      flex: 1;
+      padding: 12px;
+    }
+
+    .settings-section {
+      background: #1a1a1a;
+      border: 1px solid #363636;
+      border-radius: 6px;
+      padding: 12px;
+      margin: 12px 0;
+    }
+
+    .settings-section label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #fafafa;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .settings-section input {
+      width: 100% !important;
+      margin-bottom: 8px !important;
+    }
+
+    /* LOADING */
+    .loading {
+      text-align: center;
+      padding: 24px;
+    }
+
+    .spinner {
+      border: 2px solid #2e2e2e;
+      border-top: 2px solid #3ecf8e;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 12px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* VISIBILITY */
+    .hidden {
+      display: none !important;
+      visibility: hidden !important;
+    }
+
+    /* STEP CONTAINERS */
+    .step {
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* GRID FOR BUTTONS */
+    .button-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .button-grid .btn {
+      margin-top: 0;
+    }
+
+    /* STATUS BADGE */
+    .status {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status.success {
+      background: #3ecf8e;
+      color: #171717;
+    }
+
+    .status.warning {
+      background: #ffa500;
+      color: #171717;
+    }
+
+    .status.error {
+      background: #ff6b6b;
+      color: #171717;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- STEP 1: Load Libraries -->
+  <div id="step1" class="step">
+    <div class="card info">
+      <h2>🔍 Component Reuse Analyzer</h2>
+      <p>Analiza la reutilización de componentes de bibliotecas en tu archivo Figma</p>
+    </div>
+    <button class="btn primary" onclick="loadLibraries()">Cargar librerías</button>
+    <small style="display: block; text-align: center; margin-top: 12px;">Escaneando componentes vinculados...</small>
+  </div>
+
+  <!-- STEP 2: Select Libraries & Choose Action -->
+  <div id="step2" class="step hidden">
+    <h3>📚 Librerías detectadas</h3>
+    <div id="library-list"></div>
+
+    <div class="button-grid">
+      <button class="btn secondary" onclick="analyze()">📊 Analizar</button>
+      <button class="btn secondary" onclick="fullAudit()">🔎 Auditoría</button>
+    </div>
+
+    <div class="button-grid">
+      <button class="btn secondary" onclick="showCreateComponentModal()">➕ Componente</button>
+      <button class="btn secondary" onclick="showCreateInterfaceModal()">🎨 Interfaz</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: Analysis Results -->
+  <div id="step3" class="step hidden">
+    <div class="card info">
+      <h3>📊 Análisis de reutilización</h3>
+      <div style="font-size: 28px; font-weight: 500; color: #3ecf8e; margin: 12px 0;">
+        <span id="pct-value">--</span>%
+      </div>
+      <p id="summary-text" style="margin: 0;"></p>
+    </div>
+    <div id="table-container"></div>
+    <div class="button-grid">
+      <button class="btn secondary" onclick="exportCSV()">⬇ CSV</button>
+      <button class="btn secondary" onclick="reset()">← Atrás</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: Full Audit -->
+  <div id="step4" class="step hidden">
+    <h3>📊 Auditoría Completa</h3>
+
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-label">✅ Vinculados</div>
+        <div class="metric-value success" id="audit-linked">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">⚠️ Desconectados</div>
+        <div class="metric-value warning" id="audit-detached">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">❌ Rotos</div>
+        <div class="metric-value danger" id="audit-broken">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">🔧 Custom</div>
+        <div class="metric-value" id="audit-custom">0</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-size: 12px; color: #898989; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Tasa de reutilización</div>
+      <div style="font-size: 36px; font-weight: 500; color: #3ecf8e;">
+        <span id="audit-percentage">0</span>%
+      </div>
+    </div>
+
+    <div class="savings">
+      <strong>💾 Ahorro estimado</strong>
+      <div class="savings-item">
+        <span>🎨 Diseño:</span>
+        <strong id="savings-design">0h</strong>
+      </div>
+      <div class="savings-item">
+        <span>👨‍💻 Desarrollo:</span>
+        <strong id="savings-dev">0h</strong>
+      </div>
+      <div class="savings-item" style="border-top: 1px solid rgba(62, 207, 142, 0.2); padding-top: 8px; margin-top: 8px;">
+        <span>📈 Total:</span>
+        <strong id="savings-total">0h</strong>
+      </div>
+    </div>
+
+    <div class="breakdown">
+      <h3 style="margin: 0 0 12px 0;">📚 Por librería</h3>
+      <div id="library-breakdown"></div>
+    </div>
+
+    <button class="btn secondary" onclick="reset()">← Atrás</button>
+  </div>
+
+  <!-- STEP 5: Next Steps -->
+  <div id="step5" class="step hidden">
+    <h2>🚀 Próximos pasos</h2>
+    <p>Usa el skill <code>/ds-hub</code> desde Claude Code para automatizar el flujo:</p>
+
+    <div class="card">
+      <h3>1️⃣ Ingestar Design System</h3>
+      <p>Lee tu DS desde Figma, tokens JSON, Markdown o Storybook:</p>
+      <code style="display: block; background: #171717; padding: 8px; border-radius: 4px; margin: 8px 0; font-family: monospace; font-size: 11px; color: #3ecf8e; overflow-x: auto;">
+        /ds-hub ingest figma [file_key]
+      </code>
+    </div>
+
+    <div class="card">
+      <h3>2️⃣ Crear Componentes</h3>
+      <p>Genera componentes automáticamente en Figma:</p>
+      <code style="display: block; background: #171717; padding: 8px; border-radius: 4px; margin: 8px 0; font-family: monospace; font-size: 11px; color: #3ecf8e; overflow-x: auto;">
+        /ds-hub create button
+      </code>
+    </div>
+
+    <button class="btn secondary" onclick="reset()">← Atrás</button>
+  </div>
+
+  <!-- MODALS -->
+  <div id="create-component-modal" class="modal-overlay hidden" onclick="closeCreateComponentModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3>✨ Crear Componente con AI</h3>
+      <p>Describe el componente que deseas crear</p>
+      <textarea id="component-prompt" placeholder="Ej: Un botón con estados hover, active, disabled..."></textarea>
+
+      <div class="settings-section">
+        <label>API Key de Claude</label>
+        <input type="password" id="api-key-input" placeholder="sk-ant-...">
+        <small>Se guarda localmente. Nunca se envía a Figma.</small>
+      </div>
+
+      <div class="modal-buttons">
+        <button class="btn primary" onclick="generateComponent()">Generar</button>
+        <button class="btn secondary" onclick="closeCreateComponentModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="create-interface-modal" class="modal-overlay hidden" onclick="closeCreateInterfaceModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3>🎨 Crear Interfaz con AI</h3>
+      <p>Describe la pantalla/interfaz que deseas crear</p>
+      <textarea id="interface-prompt" placeholder="Ej: Una pantalla de login con form, botón olvide contraseña..."></textarea>
+
+      <div class="settings-section">
+        <label>API Key de Claude</label>
+        <input type="password" id="api-key-input-2" placeholder="sk-ant-...">
+        <small>Se guarda localmente. Nunca se envía a Figma.</small>
+      </div>
+
+      <div class="modal-buttons">
+        <button class="btn primary" onclick="generateInterface()">Generar</button>
+        <button class="btn secondary" onclick="closeCreateInterfaceModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="generating-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="loading">
+        <div class="spinner"></div>
+        <p id="generating-status">Generando con Claude AI...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allComponents = [];
+    let librariesData = [];
+    let currentGenerationType = null;
+
+    function loadLibraries() {
+      parent.postMessage({ pluginMessage: { type: 'get-libraries' } }, '*');
+    }
+
+    function analyze() {
+      const checked = [...document.querySelectorAll('.lib-check:checked')].map(c => c.value);
+      if (!checked.length) return alert('Selecciona al menos una librería.');
+      parent.postMessage({ pluginMessage: { type: 'analyze', selectedLibraries: checked } }, '*');
+    }
+
+    function fullAudit() {
+      const checked = [...document.querySelectorAll('.lib-check:checked')].map(c => c.value);
+      parent.postMessage({ pluginMessage: { type: 'get-full-audit', selectedLibraries: checked } }, '*');
+    }
+
+    function showCreateComponentModal() {
+      const savedKey = localStorage.getItem('anthropic-api-key');
+      document.getElementById('api-key-input').value = savedKey || '';
+      document.getElementById('create-component-modal').classList.remove('hidden');
+    }
+
+    function closeCreateComponentModal(event) {
+      if (event && event.target.id !== 'create-component-modal') return;
+      document.getElementById('create-component-modal').classList.add('hidden');
+    }
+
+    function showCreateInterfaceModal() {
+      const savedKey = localStorage.getItem('anthropic-api-key');
+      document.getElementById('api-key-input-2').value = savedKey || '';
+      document.getElementById('create-interface-modal').classList.remove('hidden');
+    }
+
+    function closeCreateInterfaceModal(event) {
+      if (event && event.target.id !== 'create-interface-modal') return;
+      document.getElementById('create-interface-modal').classList.add('hidden');
+    }
+
+    function showLoadingModal(message) {
+      document.getElementById('generating-status').textContent = message;
+      document.getElementById('generating-modal').classList.remove('hidden');
+    }
+
+    function hideLoadingModal() {
+      document.getElementById('generating-modal').classList.add('hidden');
+    }
+
+    async function generateComponent() {
+      const prompt = document.getElementById('component-prompt').value.trim();
+      const apiKey = document.getElementById('api-key-input').value.trim();
+      if (!prompt) return alert('Describe el componente');
+      if (!apiKey) return alert('Ingresa tu API key');
+      localStorage.setItem('anthropic-api-key', apiKey);
+      const librariesContext = librariesData.map(c => c.libraryName).join(', ');
+      currentGenerationType = 'component';
+      showLoadingModal('Claude está diseñando...');
+      closeCreateComponentModal();
+      parent.postMessage({ pluginMessage: { type: 'generate-component', prompt, apiKey, libraries: librariesContext } }, '*');
+    }
+
+    async function generateInterface() {
+      const prompt = document.getElementById('interface-prompt').value.trim();
+      const apiKey = document.getElementById('api-key-input-2').value.trim();
+      if (!prompt) return alert('Describe la interfaz');
+      if (!apiKey) return alert('Ingresa tu API key');
+      localStorage.setItem('anthropic-api-key', apiKey);
+      const librariesContext = librariesData.map(c => c.libraryName).join(', ');
+      currentGenerationType = 'interface';
+      showLoadingModal('Claude está diseñando...');
+      closeCreateInterfaceModal();
+      parent.postMessage({ pluginMessage: { type: 'generate-interface', prompt, apiKey, libraries: librariesContext } }, '*');
+    }
+
+    function reset() {
+      document.getElementById('step1').classList.remove('hidden');
+      document.getElementById('step2').classList.add('hidden');
+      document.getElementById('step3').classList.add('hidden');
+      document.getElementById('step4').classList.add('hidden');
+      document.getElementById('step5').classList.add('hidden');
+      parent.postMessage({ pluginMessage: { type: 'get-libraries' } }, '*');
+    }
+
+    function exportCSV() {
+      const rows = [['Componente', 'Cantidad de usos']];
+      allComponents.forEach(c => rows.push([c.name, c.count]));
+      const csv = rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'component-reuse-report.csv';
+      a.click();
+    }
+
+    function renderTable(components) {
+      if (!components.length) {
+        document.getElementById('table-container').innerHTML = '<p>No hay componentes</p>';
+        return;
+      }
+      let html = '<div style="margin-top: 12px;">';
+      components.forEach(c => {
+        html += `<div class="breakdown-item"><span>${c.name}</span><strong>${c.count}</strong></div>`;
+      });
+      html += '</div>';
+      document.getElementById('table-container').innerHTML = html;
+    }
+
+    window.onmessage = (event) => {
+      const msg = event.data.pluginMessage;
+      if (!msg) return;
+
+      if (msg.type === 'error') {
+        alert(msg.message);
+        return;
+      }
+
+      if (msg.type === 'libraries-data') {
+        librariesData = msg.components;
+        const list = document.getElementById('library-list');
+        const libNames = [...new Set(msg.components.map(c => c.libraryName))];
+        list.innerHTML = libNames.map(lib => `
+          <div class="library-item">
+            <input type="checkbox" class="lib-check" value="${lib}" checked id="lib-${lib}">
+            <label for="lib-${lib}">${lib}</label>
+          </div>
+        `).join('');
+        document.getElementById('step1').classList.add('hidden');
+        document.getElementById('step2').classList.remove('hidden');
+      }
+
+      if (msg.type === 'analysis-result') {
+        allComponents = msg.components;
+        document.getElementById('pct-value').textContent = msg.percentage;
+        document.getElementById('summary-text').textContent = `${msg.reused} de ${msg.total} instancias`;
+        renderTable(msg.components);
+        document.getElementById('step2').classList.add('hidden');
+        document.getElementById('step3').classList.remove('hidden');
+      }
+
+      if (msg.type === 'full-audit-result') {
+        const summary = msg.summary;
+        const savings = msg.savingsEstimate;
+        const breakdown = msg.libraryBreakdown;
+
+        document.getElementById('audit-linked').textContent = summary.linked;
+        document.getElementById('audit-detached').textContent = summary.detached;
+        document.getElementById('audit-broken').textContent = summary.broken;
+        document.getElementById('audit-custom').textContent = summary.custom;
+        document.getElementById('audit-percentage').textContent = summary.reusePercentage;
+
+        document.getElementById('savings-design').textContent = savings.designHours + 'h';
+        document.getElementById('savings-dev').textContent = savings.developmentHours + 'h';
+        document.getElementById('savings-total').textContent = savings.totalHours + 'h';
+
+        let breakdownHtml = '';
+        if (Object.keys(breakdown).length > 0) {
+          for (const lib in breakdown) {
+            breakdownHtml += `<div class="breakdown-item"><span>${lib}</span><strong>${breakdown[lib]}</strong></div>`;
+          }
+        } else {
+          breakdownHtml = '<div class="breakdown-item"><span style="color: #898989;">Sin librerías</span></div>';
+        }
+        document.getElementById('library-breakdown').innerHTML = breakdownHtml;
+        document.getElementById('step2').classList.add('hidden');
+        document.getElementById('step4').classList.remove('hidden');
+      }
+
+      if (msg.type === 'generation-complete') {
+        hideLoadingModal();
+        if (msg.success) {
+          alert(`✅ ${currentGenerationType === 'component' ? 'Componente' : 'Interfaz'} creado`);
+          document.getElementById('component-prompt').value = '';
+          document.getElementById('interface-prompt').value = '';
+        } else {
+          alert(`❌ Error: ${msg.error}`);
+        }
+      }
+
+      if (msg.type === 'generation-error') {
+        hideLoadingModal();
+        alert(`❌ Error: ${msg.error}`);
+      }
+    };
+  </script>
+</body>
+
+</html>
